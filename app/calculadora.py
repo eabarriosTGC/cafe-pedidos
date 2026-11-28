@@ -38,16 +38,21 @@ class CalculadoraPedido:
         if not items:
             raise PedidoInvalido("El pedido no tiene productos")
         subtotal = 0
+        cantidades: dict[str, int] = {}
         for item in items:
             if item.cantidad < 1:
                 raise PedidoInvalido(f"Cantidad inválida para {item.codigo}")
             producto = menu.buscar(item.codigo)
             if producto is None:
                 raise PedidoInvalido(f"No existe el producto {item.codigo}")
+            cantidades[item.codigo] = cantidades.get(item.codigo, 0) + item.cantidad
             precio = producto.precio
             if producto.codigo == "CAFE_CASA" and self.hoy().weekday() == 1:
                 precio //= 2
             subtotal += precio * item.cantidad
+        for codigo, cantidad in cantidades.items():
+            if cantidad > 10:
+                raise PedidoInvalido(f"Máximo 10 unidades de {codigo}")
         descuento = subtotal // 10 if subtotal >= UMBRAL_DESCUENTO else 0
         if cupon is not None:
             if cupon not in CUPONES:
