@@ -6,8 +6,22 @@ con pruebas automáticas (pytest), integración continua (GitHub Actions) y
 despliegue continuo en Render.
 
 Esta es la **versión inicial**: incluye las reglas R1 a R3 con sus pruebas.
-La regla R4 está pendiente: es la historia de usuario que se desarrolla en la
-Parte 5 de la clase (ver «Tu tarea» al final).
+El sprint R4-R6 se desarrolla con TDD, ramas por historia, pull requests,
+integración continua y despliegue continuo.
+
+## Equipo y roles del sprint
+
+Sprint resuelto en modalidad **unipersonal**: **LinuxeroGuajiro (@eabarriosTGC)**
+asume los cuatro roles. Como GitHub no permite aprobar el pull request propio,
+la revisión se deja documentada como comentario y la integración se hace con la
+cuenta administradora; es la única excepción al flujo de revisión por otra persona.
+
+| Rol | Responsabilidades | Programa | Revisa el PR de |
+| --- | --- | --- | --- |
+| Integrador (DevOps) | Crea el repositorio, protege `main`, configura CI/CD y Render, vigila el pipeline | HU-R6 | HU-R5 |
+| Desarrollador 1 | Implementa su historia con TDD y abre su PR | HU-R4 | HU-R6 |
+| Desarrollador 2 | Implementa su historia con TDD y abre su PR | HU-R5 | HU-R4 |
+| Calidad y producto (QA/PO) | Crea los Issues, escribe las pruebas de integración de la API y conduce la demo | `tests/test_api.py` | Pruebas unitarias |
 
 ## Reglas de negocio
 
