@@ -54,3 +54,28 @@ def test_poco_antes_del_umbral_no_hay_descuento():  # R3: 49.500
     assert r.subtotal == 49_500
     assert r.descuento == 0
 
+
+# --- HU-R6: máximo 10 unidades por producto ---
+
+
+def test_diez_unidades_es_el_maximo_permitido():  # R6
+    r = calculadora.calcular([Item("TINTO", 10)])
+
+    assert r.subtotal == 30_000
+
+
+def test_once_unidades_superan_el_limite():  # R6
+    with pytest.raises(PedidoInvalido, match="Máximo 10 unidades de TINTO"):
+        calculadora.calcular([Item("TINTO", 11)])
+
+
+def test_cantidades_del_mismo_producto_en_varias_lineas_se_suman():  # R6
+    with pytest.raises(PedidoInvalido, match="Máximo 10 unidades de TINTO"):
+        calculadora.calcular([Item("TINTO", 6), Item("TINTO", 5)])
+
+
+def test_el_limite_es_por_producto_no_por_pedido():  # R6
+    r = calculadora.calcular([Item("TINTO", 10), Item("PANDEBONO", 10)])
+
+    assert r.subtotal == 65_000  # 30.000 + 35.000
+
