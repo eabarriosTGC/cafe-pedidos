@@ -44,7 +44,10 @@ class CalculadoraPedido:
             producto = menu.buscar(item.codigo)
             if producto is None:
                 raise PedidoInvalido(f"No existe el producto {item.codigo}")
-            subtotal += producto.precio * item.cantidad
+            precio = producto.precio
+            if producto.codigo == "CAFE_CASA" and self.hoy().weekday() == 1:
+                precio //= 2
+            subtotal += precio * item.cantidad
         descuento = subtotal // 10 if subtotal >= UMBRAL_DESCUENTO else 0
         if cupon is not None:
             if cupon not in CUPONES:

@@ -96,3 +96,47 @@ def test_sin_cupon_se_mantiene_el_descuento_de_r3():  # R5
     assert r.descuento == 5_000
     assert r.total == 45_000
 
+
+# --- HU-R4: café de la casa a mitad de precio los martes ---
+# Día fijo: martes 3 de noviembre de 2026 (hora de Bogotá).
+MARTES = date(2026, 11, 3)
+calculadora_martes = CalculadoraPedido(hoy=lambda: MARTES)
+
+
+def test_martes_cafe_casa_cuesta_la_mitad():  # R4
+    r = calculadora_martes.calcular([Item("CAFE_CASA", 1)])
+
+    assert r.subtotal == 16_000
+    assert r.descuento == 0
+    assert r.total == 16_000
+
+
+def test_lunes_cafe_casa_mantiene_su_precio():  # R4
+    r = calculadora.calcular([Item("CAFE_CASA", 1)])
+
+    assert r.subtotal == 32_000
+
+
+def test_martes_los_demas_productos_no_cambian():  # R4
+    r = calculadora_martes.calcular([Item("TINTO", 2)])
+
+    assert r.subtotal == 6_000
+
+
+def test_martes_descuento_r3_se_calcula_sobre_el_subtotal_rebajado():  # R4
+    r = calculadora_martes.calcular([Item("CAFE_CASA", 4)])
+
+    # 4 × 16.000 = 64.000, no 4 × 32.000 = 128.000
+    assert r.subtotal == 64_000
+    assert r.descuento == 6_400
+    assert r.total == 57_600
+
+
+def test_martes_poco_antes_del_umbral_no_hay_descuento():  # R4 + R3
+    r = calculadora_martes.calcular([Item("CAFE_CASA", 3)])
+
+    # 3 × 16.000 = 48.000: el subtotal rebajado no alcanza el umbral
+    assert r.subtotal == 48_000
+    assert r.descuento == 0
+    assert r.total == 48_000
+
