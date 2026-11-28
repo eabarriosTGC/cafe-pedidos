@@ -20,12 +20,28 @@ jobs:
       name: produccion
       url: ${{ vars.APP_URL }}
     steps:
+      - name: Comprobar la configuración de Render
+        id: render
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          APP_URL: ${{ vars.APP_URL }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ] || [ -z "$APP_URL" ]; then
+            echo "Render no está configurado: faltan RENDER_DEPLOY_HOOK_URL o APP_URL."
+            echo "Se omiten el despliegue y la prueba de humo; las pruebas de CI sí corrieron."
+            echo "configurado=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configurado=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Pedir a Render que despliegue este commit
+        if: steps.render.outputs.configurado == 'true'
         env:
           DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
         run: curl --fail --silent --show-error -X POST "${DEPLOY_HOOK}&ref=${GITHUB_SHA}"
 
       - name: Prueba de humo
+        if: steps.render.outputs.configurado == 'true'
         env:
           APP_URL: ${{ vars.APP_URL }}
         run: |
