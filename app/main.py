@@ -21,9 +21,11 @@ def ver_menu():
 
 
 @app.post("/api/pedidos/total")
-def calcular_total(items: list[ItemPedido]):
+def calcular_total(items: list[ItemPedido], cupon: str | None = None):
     try:
-        return calculadora.calcular([Item(i.codigo, i.cantidad) for i in items])
+        return calculadora.calcular(
+            [Item(i.codigo, i.cantidad) for i in items], cupon=cupon
+        )
     except PedidoInvalido as error:
         raise HTTPException(status_code=400, detail=str(error))
 
