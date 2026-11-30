@@ -10,10 +10,14 @@ historia, pull requests, integración continua y despliegue continuo.
 
 ## Equipo y roles del sprint
 
-Sprint resuelto en modalidad **unipersonal**: **LinuxeroGuajiro (@eabarriosTGC)**
-asume los cuatro roles. Como GitHub no permite aprobar el pull request propio,
-la revisión se deja documentada como comentario y la integración se hace con la
-cuenta administradora; es la única excepción al flujo de revisión por otra persona.
+### Integrantes
+
+- Edwin Barrios ([@eabarriosTGC](https://github.com/eabarriosTGC))
+- Mateo ([@mateo1302](https://github.com/mateo1302))
+- Liz Martínez
+- Junior Durán
+
+### Roles del sprint
 
 | Rol | Responsabilidades | Programa | Revisa el PR de |
 | --- | --- | --- | --- |
@@ -43,8 +47,8 @@ cafe-pedidos/
 │   ├── calculadora.py     reglas de negocio R1 a R6
 │   └── main.py            API HTTP con FastAPI
 ├── tests/
-│   ├── test_calculadora.py   19 pruebas unitarias
-│   └── test_api.py           7 pruebas de integración
+│   ├── test_calculadora.py   23 pruebas unitarias
+│   └── test_api.py           8 pruebas de integración
 ├── .github/workflows/
 │   ├── ci.yml             pruebas en cada pull request
 │   └── cd.yml             pruebas + despliegue en Render tras cada merge a main
@@ -65,7 +69,7 @@ python -m venv .venv
 source .venv/bin/activate          # Windows (PowerShell): .venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
 
-pytest                             # 26 passed
+pytest                             # 31 passed
 uvicorn app.main:app --reload      # http://localhost:8000/docs
 ```
 
@@ -155,7 +159,7 @@ Aparecieron dos conflictos reales, ambos al integrar una historia con `main`:
 ### Estado del sprint
 
 - `main` protegida: PR obligatorio, 1 aprobación y check `Pruebas`.
-- 26 pruebas en verde (19 unitarias + 7 de integración).
+- 31 pruebas en verde (23 unitarias + 8 de integración).
 - Etiqueta de versión: [`v1.1.0`](https://github.com/eabarriosTGC/cafe-pedidos/releases/tag/v1.1.0).
 - Despliegue en Render: pendiente de conectar la cuenta; ver la nota en
   «Configurar CI/CD».
