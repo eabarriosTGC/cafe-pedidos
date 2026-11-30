@@ -203,3 +203,20 @@ def test_miercoles_cafe_casa_vuelve_a_su_precio_normal():  # R4
     r = calculadora_miercoles.calcular([Item("CAFE_CASA", 1)])
 
     assert r.subtotal == 32_000
+
+
+
+# --- Casos de las tablas del taller y decisión sobre el cupón ---
+
+
+def test_martes_dos_tintos_cuestan_6000():  # R4
+    r = calculadora_martes.calcular([Item("TINTO", 2)])
+
+    assert r.subtotal == 6_000
+    assert r.total == 6_000
+
+
+def test_cupon_en_minusculas_no_es_valido():  # R5: los cupones distinguen mayúsculas
+    with pytest.raises(PedidoInvalido, match="Cupón inválido"):
+        calculadora.calcular([Item("TINTO", 2)], cupon="cafe10")
+        
