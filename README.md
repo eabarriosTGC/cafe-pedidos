@@ -47,8 +47,8 @@ cafe-pedidos/
 │   ├── calculadora.py     reglas de negocio R1 a R6
 │   └── main.py            API HTTP con FastAPI
 ├── tests/
-│   ├── test_calculadora.py   23 pruebas unitarias
-│   └── test_api.py           8 pruebas de integración
+│   ├── test_calculadora.py   25 pruebas unitarias
+│   └── test_api.py           9 pruebas de integración
 ├── .github/workflows/
 │   ├── ci.yml             pruebas en cada pull request
 │   └── cd.yml             pruebas + despliegue en Render tras cada merge a main
@@ -69,7 +69,7 @@ python -m venv .venv
 source .venv/bin/activate          # Windows (PowerShell): .venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
 
-pytest                             # 31 passed
+pytest                             # 34 passed
 uvicorn app.main:app --reload      # http://localhost:8000/docs
 ```
 
@@ -159,7 +159,7 @@ Aparecieron dos conflictos reales, ambos al integrar una historia con `main`:
 ### Estado del sprint
 
 - `main` protegida: PR obligatorio, 1 aprobación y check `Pruebas`.
-- 31 pruebas en verde (23 unitarias + 8 de integración).
+- 34 pruebas en verde (25 unitarias + 9 de integración).
 - Etiqueta de versión: [`v1.1.0`](https://github.com/eabarriosTGC/cafe-pedidos/releases/tag/v1.1.0).
 - Despliegue en Render: pendiente de conectar la cuenta; ver la nota en
   «Configurar CI/CD».
