@@ -13,7 +13,7 @@ historia, pull requests, integración continua y despliegue continuo.
 ### Integrantes
 
 - Edwin Barrios ([@eabarriosTGC](https://github.com/eabarriosTGC))
-- Mateo ([@mateo1302](https://github.com/mateo1302))
+- Mateo Gonzales ([@mateo1302](https://github.com/mateo1302))
 - Liz Martínez
 - Junior Durán
 
