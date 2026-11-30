@@ -79,3 +79,13 @@ def test_api_suma_las_lineas_del_mismo_producto():
 
     assert respuesta.status_code == 400
     assert respuesta.json()["detail"] == "Máximo 10 unidades de TINTO"
+
+
+def test_api_acepta_cinco_mas_cinco_unidades_del_mismo_producto():
+    respuesta = cliente.post("/api/pedidos/total", json=[
+        {"codigo": "TINTO", "cantidad": 5},
+        {"codigo": "TINTO", "cantidad": 5},
+    ])
+
+    assert respuesta.status_code == 200
+    assert respuesta.json()["subtotal"] == 30_000

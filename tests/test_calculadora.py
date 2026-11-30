@@ -165,3 +165,41 @@ def test_martes_poco_antes_del_umbral_no_hay_descuento():  # R4 + R3
     assert r.descuento == 0
     assert r.total == 48_000
 
+
+# --- Valores límite agregados en la rama test/limites-sprint ---
+MIERCOLES = date(2026, 11, 4)
+calculadora_miercoles = CalculadoraPedido(hoy=lambda: MIERCOLES)
+
+
+def test_cupon_en_pedido_de_exactamente_10000_deja_el_total_en_cero():  # R5
+    r = calculadora.calcular([
+        Item("TINTO", 1),       #  3.000
+        Item("PANDEBONO", 2),   #  7.000
+    ], cupon="CAFE10")
+
+    assert r.subtotal == 10_000
+    assert r.descuento == 10_000
+    assert r.total == 0
+
+
+def test_cupon_en_pedido_de_10500_deja_un_total_de_500():  # R5
+    r = calculadora.calcular([
+        Item("CAPUCHINO", 1),   # 7.500
+        Item("TINTO", 1),       # 3.000
+    ], cupon="CAFE10")
+
+    assert r.subtotal == 10_500
+    assert r.descuento == 10_000
+    assert r.total == 500
+
+
+def test_cinco_mas_cinco_unidades_en_dos_lineas_es_valido():  # R6
+    r = calculadora.calcular([Item("TINTO", 5), Item("TINTO", 5)])
+
+    assert r.subtotal == 30_000
+
+
+def test_miercoles_cafe_casa_vuelve_a_su_precio_normal():  # R4
+    r = calculadora_miercoles.calcular([Item("CAFE_CASA", 1)])
+
+    assert r.subtotal == 32_000
