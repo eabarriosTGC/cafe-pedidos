@@ -24,7 +24,7 @@ historia, pull requests, integración continua y despliegue continuo.
 | Integrador (DevOps) | Crea el repositorio, protege `main`, configura CI/CD y Render, vigila el pipeline | HU-R6 | HU-R5 |
 | Desarrollador 1 | Implementa su historia con TDD y abre su PR | HU-R4 | HU-R6 |
 | Desarrollador 2 | Implementa su historia con TDD y abre su PR | HU-R5 | HU-R4 |
-| Calidad y producto (QA/PO) | Crea los Issues, escribe las pruebas de integración de la API y conduce la demo | `tests/test_api.py` | Pruebas unitarias |
+| Calidad y producto (QA/PO) | Crea los Issues, escribe las pruebas de integración de la API, documenta los resultados de las pruebas y conduce la demo | `tests/test_api.py` | Pruebas unitarias |
 
 ## Reglas de negocio
 
