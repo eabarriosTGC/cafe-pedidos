@@ -10,8 +10,7 @@ historia, pull requests, integración continua y despliegue continuo.
 
 ## Equipo y roles del sprint
 
-Sprint resuelto en modalidad **unipersonal**: **LinuxeroGuajiro (@eabarriosTGC)**
-asume los cuatro roles. Como GitHub no permite aprobar el pull request propio,
+Como GitHub no permite aprobar el pull request propio,
 la revisión se deja documentada como comentario y la integración se hace con la
 cuenta administradora; es la única excepción al flujo de revisión por otra persona.
 
