@@ -32,7 +32,7 @@ def hoy_en_bogota() -> date:
 
 class CalculadoraPedido:
     def __init__(self, hoy: Callable[[], date] = hoy_en_bogota):
-        self.hoy = hoy  # lo usaremos en la Parte 5
+        self.hoy = hoy  # inyectable para fijar la fecha en las pruebas
 
     def calcular(self, items: list[Item], cupon: str | None = None) -> Resumen:
         if not items:
